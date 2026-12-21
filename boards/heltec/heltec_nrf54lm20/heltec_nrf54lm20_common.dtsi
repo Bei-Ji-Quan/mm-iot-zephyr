@@ -1,0 +1,162 @@
+/*
+ * Copyright (c) 2026
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Heltec nRF54LM20 board - common devicetree (secure and non-secure).
+ */
+
+#include "heltec_nrf54lm20_nrf54lm20_a_b-pinctrl.dtsi"
+
+/ {
+	chosen {
+		zephyr,console = &uart20;
+		zephyr,shell-uart = &uart20;
+		zephyr,uart-mcumgr = &uart20;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led0: led_0 {
+			gpios = <&gpio1 22 GPIO_ACTIVE_LOW>; /* RGB red */
+			label = "Red LED";
+		};
+
+		led1: led_1 {
+			gpios = <&gpio1 24 GPIO_ACTIVE_LOW>; /* RGB green */
+			label = "Green LED";
+		};
+
+		led2: led_2 {
+			gpios = <&gpio1 23 GPIO_ACTIVE_LOW>; /* RGB blue */
+			label = "Blue LED";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+
+		button0: button_0 {
+			gpios = <&gpio0 9 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "User button";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	aliases {
+		led0 = &led0;
+		led1 = &led1;
+		led2 = &led2;
+		sw0 = &button0;
+		watchdog0 = &wdt31;
+	};
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+&hfpll {
+	clock-frequency = <DT_FREQ_M(128)>;
+};
+
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <17000>;
+};
+
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <15000>;
+};
+
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	/* Channels 7-11 reserved for Zero Latency IRQs, 3-4 for FLPR */
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&uart20 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart20_default>;
+	pinctrl-1 = <&uart20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpio3 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+/*
+ * Morse Micro MM6108 Wi-Fi HaLow module.
+ *
+ * SPIM00 high-speed pin set (independent of the on-board QSPI flash which
+ * uses the P2.00-P2.05 set):
+ *   SCK  = P2.06
+ *   MOSI = P2.08
+ *   MISO = P2.09
+ *   CS   = P2.10 driven as a software chip-select GPIO
+ *
+ * Control lines:
+ *   SPI_INT    = P0.07
+ *   MM_BUSY    = P0.06
+ *   MM_RESET_N = P0.04
+ *   MM_WAKE    = P0.03
+ *
+ * Power control:
+ *   VDevice_Ctrl = P1.26, drive high to power the MM6108. Handled by the
+ *   driver's power-gpios so it is enabled (and logged) before reset/boot.
+ */
+&spi00 {
+	status = "okay";
+	cs-gpios = <&gpio2 10 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi00_default>;
+	pinctrl-1 = <&spi00_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	mm6108: morsemicro@0 {
+		compatible = "morsemicro,mm6108";
+		status = "okay";
+		reg = <0>;
+		spi-max-frequency = <DT_FREQ_M(32)>;
+		bcf = "bcf_HC01_V2_3V3.bin";
+		power-gpios = <&gpio1 26 GPIO_ACTIVE_HIGH>;
+		resetn-gpios = <&gpio0 4 GPIO_ACTIVE_LOW>;
+		spi-irq-gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
+		wakeup-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+		busy-gpios = <&gpio0 6 GPIO_ACTIVE_HIGH>;
+	};
+};

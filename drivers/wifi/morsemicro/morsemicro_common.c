@@ -56,6 +56,20 @@ int morsemicro_init(const struct device *dev)
 	morsemicro->sta.status = WIFI_STATE_DISCONNECTED;
 	LOG_DBG("");
 
+	if (cfg->power.port != NULL) {
+		if (!gpio_is_ready_dt(&cfg->power)) {
+			LOG_ERR("%s: power gpio %s is not ready", dev->name,
+				cfg->power.port->name);
+			return -ENODEV;
+		}
+		if (gpio_pin_configure_dt(&cfg->power, GPIO_OUTPUT_ACTIVE) < 0) {
+			LOG_ERR("%s: failed to enable power gpio", dev->name);
+			return -EIO;
+		}
+		/* Give the module supply time to settle before touching reset. */
+		k_sleep(K_MSEC(10));
+	}
+
 	if (!gpio_is_ready_dt(&cfg->resetn)) {
 		LOG_ERR("%s: device %s is not ready", dev->name, cfg->resetn.port->name);
 		return -ENODEV;

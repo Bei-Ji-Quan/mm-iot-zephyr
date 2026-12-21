@@ -3,6 +3,8 @@
 
 cmake_minimum_required(VERSION 3.20.0)
 
+include("${CMAKE_CURRENT_LIST_DIR}/../module_path.cmake")
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(halow_ap_mode)
 

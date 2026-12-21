@@ -1,0 +1,23 @@
+{
+  "folders": [
+    {
+      "name": "heltec-mm-iot-zephyr",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "nrf-connect.applications": [
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/halow_client",
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/ap_mode",
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/long_running",
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/mqtt_pub_sub",
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/porting_assistant",
+      "${workspaceFolder:heltec-mm-iot-zephyr}/samples/udp/client"
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "nordic-semiconductor.nrf-connect"
+    ]
+  }
+}

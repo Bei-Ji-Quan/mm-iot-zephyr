@@ -36,6 +36,7 @@ struct morsemicro_bus_ops {
 
 struct morsemicro_config {
 	struct gpio_dt_spec resetn;
+	struct gpio_dt_spec power;
 	struct gpio_dt_spec wakeup;
 	struct gpio_dt_spec busy;
 	const struct morsemicro_bus_ops *bus_ops;
@@ -224,6 +225,10 @@ static inline int mmwlan_err_to_errno(enum mmwlan_status status)
 
 #define SPI_FRAME_BITS 8
 
+#define MORSEMICRO_POWER_PIN(inst)                                                                 \
+	COND_CODE_1(DT_INST_NODE_HAS_PROP(inst, power_gpios),                                      \
+		(.power = GPIO_DT_SPEC_INST_GET(inst, power_gpios),), ())                          \
+
 #define MORSEMICRO_POWERSAVE_PINS(inst)                                                            \
 	COND_CODE_1(CONFIG_WIFI_MORSEMICRO_POWERSAVE,                                              \
 		(                                                                                  \
@@ -302,10 +307,11 @@ static inline int mmwlan_err_to_errno(enum mmwlan_status status)
 #define MORSEMICRO_NET_DEVICE(inst, chip)                                                          \
 	MORSEMICRO_GPIO_ASSERT(inst, chip)                                                         \
 	static struct morsemicro_data chip##_data##inst;                                           \
-	static struct morsemicro_config chip##_config##inst = {                                    \
+	static struct morsemicro_config chip##_config##inst = {                                       \
 		.resetn = GPIO_DT_SPEC_INST_GET(inst, resetn_gpios),                               \
 		.bus_config = MORSEMICRO_BUS_CONFIG(inst),                                         \
 		.bus_ops = MORSEMICRO_BUS_OPS(inst),                                               \
+		MORSEMICRO_POWER_PIN(inst)                                                         \
 		MORSEMICRO_POWERSAVE_PINS(inst)};                                                  \
 	struct morsemicro_config *morsemicro_config0 = &chip##_config##inst;                       \
 	PM_DEVICE_DT_INST_DEFINE(inst, morsemicro_pm_action);                                      \

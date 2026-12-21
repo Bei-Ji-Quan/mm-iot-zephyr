@@ -15,6 +15,13 @@ properties:
     required: true
     description: Logic low pin for resetting the chip.
 
+  power-gpios:
+    type: phandle-array
+    description: |
+      Optional GPIO that enables the chip's power supply/regulator.
+      It is driven to its active level during driver init, before the reset
+      sequence.
+
   wakeup-gpios:
     type: phandle-array
     description: |

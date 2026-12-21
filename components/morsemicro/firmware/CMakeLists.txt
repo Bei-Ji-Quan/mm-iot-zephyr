@@ -7,6 +7,7 @@ get_property(OUTPUT_FORMAT GLOBAL PROPERTY PROPERTY_OUTPUT_FORMAT)
 set(bcf_paths
   "${MMIOT_ROOT}/framework/morsefirmware"
   "${MMFW_ROOT}/bcf"
+  "${ZEPHYR_CURRENT_MODULE_DIR}/boards"
 )
 
 set(fw_paths

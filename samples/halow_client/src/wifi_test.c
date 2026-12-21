@@ -5,10 +5,11 @@
  */
 
 #include <zephyr/kernel.h>
+#include <zephyr/sys/printk.h>
 #include <errno.h>
 
 int main(void)
 {
-
+	printk("test-20261121\n");
 	return 0;
 }
