@@ -77,6 +77,13 @@ config WIFI_MORSEMICRO_POWERSAVE
 	  Enables power saving functionality on the Morse Micro chip.
 	  Requires both the wakeup-gpios and busy-gpios are routed and defined.
 
+config WIFI_MORSEMICRO_DISABLE_POWER_SAVE
+	bool "Disable Morse Micro 802.11 power save"
+	default n
+	help
+	  Disable 802.11 power save while retaining the WAKE and BUSY GPIO
+	  handling used by the driver.
+
 config WIFI_MORSEMICRO_TEST
 	bool "Morse Micro device test driver"
 	help

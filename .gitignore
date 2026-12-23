@@ -2,7 +2,7 @@
 !/tests/mbin_cascade/**/*.mbin
 *.a
 *.cache
-*build/
+*build*/
 twister-out*
 hardware_map.yaml
 

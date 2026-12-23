@@ -8,6 +8,7 @@
 #include <errno.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
+#include <zephyr/net/dhcpv4_server.h>
 #include <zephyr/net/net_if.h>
 #include <zephyr/net/net_ip.h>
 #include <zephyr/net/net_mgmt.h>
@@ -102,5 +103,21 @@ int ap_start(struct net_if *iface)
 	}
 
 	LOG_INF("AP started");
+
+	struct in_addr pool_start;
+
+	if (net_addr_pton(AF_INET, CONFIG_AP_DHCP_POOL_START, &pool_start) < 0) {
+		LOG_ERR("Invalid DHCP pool start address: %s", CONFIG_AP_DHCP_POOL_START);
+		return -EINVAL;
+	}
+
+	rc = net_dhcpv4_server_start(iface, &pool_start);
+	if (rc) {
+		LOG_ERR("Failed to start DHCPv4 server: %d", rc);
+		return rc;
+	}
+
+	LOG_INF("DHCPv4 server started: %s (%d addresses)", CONFIG_AP_DHCP_POOL_START,
+		CONFIG_NET_DHCPV4_SERVER_ADDR_COUNT);
 	return 0;
 }

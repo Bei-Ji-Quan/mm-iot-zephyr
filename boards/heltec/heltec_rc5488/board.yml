@@ -1,0 +1,7 @@
+board:
+  name: heltec_rc5488
+  full_name: Heltec RC5488
+  vendor: heltec
+  socs:
+  - name: nrf54lm20a
+  - name: nrf54lm20b

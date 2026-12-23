@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) 2026
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf54lm20b_cpuapp.dtsi>
+#include "heltec_rc5468_common.dtsi"
+
+/ {
+	compatible = "heltec,rc5468";
+	model = "Heltec RC5468 (nRF54LM20B)";
+
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram = &cpuapp_sram;
+	};
+};
+
+/* Include default memory partition configuration file */
+#include <vendor/nordic/nrf54lm20b_cpuapp_partition.dtsi>

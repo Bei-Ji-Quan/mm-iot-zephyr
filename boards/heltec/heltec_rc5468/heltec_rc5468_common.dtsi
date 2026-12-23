@@ -2,10 +2,10 @@
  * Copyright (c) 2026
  * SPDX-License-Identifier: Apache-2.0
  *
- * Heltec nRF54LM20 board - common devicetree (secure and non-secure).
+ * Heltec RC5468 board - common devicetree (secure and non-secure).
  */
 
-#include "heltec_nrf54lm20_nrf54lm20_a_b-pinctrl.dtsi"
+#include "heltec_rc5468_nrf54lm20_a_b-pinctrl.dtsi"
 
 / {
 	chosen {

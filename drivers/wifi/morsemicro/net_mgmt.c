@@ -309,12 +309,14 @@ int morsemicro_wlan_start(struct net_if *iface, struct morsemicro_data *dev_data
 
 	dev_data->mmwlan_state = MMWLAN_INITIALIZED;
 
-	if (!IS_ENABLED(CONFIG_WIFI_MORSEMICRO_POWERSAVE)) {
+	if (!IS_ENABLED(CONFIG_WIFI_MORSEMICRO_POWERSAVE) ||
+	    IS_ENABLED(CONFIG_WIFI_MORSEMICRO_DISABLE_POWER_SAVE)) {
 		status = mmwlan_set_power_save_mode(MMWLAN_PS_DISABLED);
 		if (status != MMWLAN_SUCCESS) {
-			LOG_DBG("mmwlan_set_power_save_mode failed with code %d", status);
+			LOG_ERR("Failed to disable power save: %d", status);
 			return mmwlan_err_to_errno(status);
 		}
+		LOG_INF("Morse Micro 802.11 power save disabled");
 	}
 
 	/* Set MAC hardware address */

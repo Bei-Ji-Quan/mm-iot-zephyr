@@ -6,11 +6,11 @@
 /dts-v1/;
 
 #include <nordic/nrf54lm20a_cpuapp.dtsi>
-#include "heltec_nrf54lm20_common.dtsi"
+#include "heltec_rc5468_common.dtsi"
 
 / {
-	compatible = "heltec,nrf54lm20";
-	model = "Heltec nRF54LM20 (nRF54LM20A)";
+	compatible = "heltec,rc5468";
+	model = "Heltec RC5468 (nRF54LM20A)";
 
 	chosen {
 		zephyr,code-partition = &slot0_partition;
